@@ -432,7 +432,7 @@
     const chMax = Math.max(...CHARGES.map(a => chN[a[0]] || 0));
     const chBar = (label, n, col) => '<div class="hbar wider2"><span>' + label + '</span><i style="background:' + col + ';width:' + (n / chMax * 120).toFixed(0) + 'px"></i><b>' + fmt(n) + '</b></div>';
     // обвинение в строке о человеке: в базе оно записано в предложном падеже («шпионаже»), изредка — в именительном
-    const chargeText = x => { const t = (x.p[13] || '').trim().replace(/[.\s]+$/, ''); return !t ? '' : /^(шпионаж|участие|вредительство|измена|контррев\S*|к\.-р\. \S*ость)([\s.,]|$)/i.test(t) ? 'обвинение: ' + t : 'по обвинению в ' + t; };
+    const chargeText = x => { const t = (x.p[13] || '').trim().replace(/[.\s]+$/, ''); return !t ? '' : chargeLead(x.p[1], t) + t; }; // chargeLead — в map.js: «следствием обвинён в…»
     const chg = x => chargeText(x) ? '<br><span class="chg">' + esc(chargeText(x)) + '</span>' : '';
     // День, когда арестовали больше всего людей с карты (слайд «Приходили сразу по всему городу»).
     const arrDay = {}; P.forEach(x => { if (dnum(x.p[10])) (arrDay[x.p[10]] = arrDay[x.p[10]] || []).push(x); });
